@@ -74,4 +74,23 @@ def scrape_news(html_content):
 # Requisito 5
 def get_tech_news(amount):
     """Seu código deve vir aqui"""
-    raise NotImplementedError
+    url = "https://blog.betrybe.com/"
+
+    page = fetch(url)
+    links = []
+
+    while len(links) < amount:
+        datas = scrape_updates(page)
+
+        for data in datas:
+            page_link = fetch(data)
+            page_data = scrape_news(page_link)
+            links.append(page_data)
+
+        page = fetch(scrape_next_page_link(page))
+
+    news = links[:amount]
+
+    create_news(news)
+
+    return news
