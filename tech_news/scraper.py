@@ -1,13 +1,35 @@
+import requests
+import time
+from parsel import Selector
+from tech_news.database import create_news
+
+
 # Requisito 1
 def fetch(url):
     """Seu código deve vir aqui"""
-    raise NotImplementedError
+    time.sleep(1)
+
+    try:
+        response = requests.get(
+            url, headers={"user-agent": "Fake user-agent"}, timeout=3
+        )
+
+        if response.status_code == 200:
+            return response.text
+        else:
+            return None
+    except requests.Timeout:
+        return None
 
 
 # Requisito 2
 def scrape_updates(html_content):
     """Seu código deve vir aqui"""
-    raise NotImplementedError
+    selector = Selector(html_content)
+    updates = selector.css(".cs-overlay-link::attr(href)").getall()
+    urls = []
+    urls.extend(updates)
+    return urls
 
 
 # Requisito 3
