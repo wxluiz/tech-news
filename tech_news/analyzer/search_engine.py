@@ -15,7 +15,14 @@ def search_by_title(title):
 # Requisito 8
 def search_by_date(date):
     """Seu código deve vir aqui"""
-    raise NotImplementedError
+    try:
+        data_date = datetime.strptime(date, "%Y-%m-%d").strftime("%d/%m/%Y")
+    except ValueError:
+        raise ValueError("Data inválida")
+
+    news = search_news({"timestamp": data_date})
+    result = [(data["title"], data["url"]) for data in news]
+    return result
 
 
 # Requisito 9
