@@ -25,17 +25,27 @@ def fetch(url):
 # Requisito 2
 def scrape_updates(html_content):
     """Seu código deve vir aqui"""
+    result = []
+
     selector = Selector(html_content)
     updates = selector.css(".cs-overlay-link::attr(href)").getall()
-    urls = []
-    urls.extend(updates)
-    return urls
+
+    result.extend(updates)
+
+    return result
 
 
 # Requisito 3
 def scrape_next_page_link(html_content):
     """Seu código deve vir aqui"""
-    raise NotImplementedError
+    selector = Selector(text=html_content)
+    next_page = selector.css(".next::attr(href)").get()
+
+    if next_page:
+        return next_page
+
+    else:
+        return None
 
 
 # Requisito 4
